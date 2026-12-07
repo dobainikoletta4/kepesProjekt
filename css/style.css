@@ -8,8 +8,40 @@ body {
         font-size: 20px;
         line-height: 1.5;
     }
-    background-color: gray;
+
+    color: white;
 }
 
 
+.fajl::file-selector-button {
+    border: 0.1px solid #808080;
+    padding: 0.3em 0.5em;
+    border-radius: 20px;
+    transition: 1s;
+}
 
+.fajl::file-selector-button:hover{
+    background-color: rgb(216, 216, 216);
+    border-color: 0.1px solid #000;
+}
+
+a {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+a:hover {
+    text-decoration: dotted;
+    color: rgb(163, 244, 255);
+}
+
+footer,
+header {
+    background-color: gray;
+}
+
+.keresosav,
+.keresosav:focus-visible {
+    border-radius: 30px;
+    border: solid gray 0.5px;
+}

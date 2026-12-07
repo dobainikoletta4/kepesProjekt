@@ -9,19 +9,22 @@
     <title>Document</title>
 </head>
 
-<body class="">
+<body class="p-2 text-white">
     <header>
-        <nav class="navbar bg-body-tertiary ">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html" target="_blank">
-                    <img src="" alt="" width="30" height="24"
-                        class="d-inline-block align-text-top">
+        <nav class="navbar bg-body-gray rounded-2 ">
+            <div class="container-fluid ">
+                <a class="navbar-brand" href="index.html" target="_self">
+                    <img src="" alt="" width="30" height="24" class="d-inline-block align-text-top">
                     Oldalneve
                 </a>
-                <a href=""></a>
-                <button class="btn btn-success rounded-circle">+</button>
+                <a href="oldal2.html" target="_self">A1</a>
+                <a href="oldal3.html" target="_self">A2</a>
+                <a href="oldal2.html" target="_self">A3</a>
+                <a href="oldal3.html" target="_self">A4</a>
+                <input type="search" class="keresosav" name="" id="">
+                <button class="btn btn-success rounded-circle" data-bs-toggle="modal" data-bs-target="#exampleModal">+</button>
             </div>
-            
+
         </nav>
     </header>
     <main>
@@ -29,10 +32,34 @@
             <h2></h2>
         </section>
     </main>
-    <footer>
+    <footer class="text-center bg-gray">
         <p>2026 &copy; Minden jog fenntartva! &bull; bankitatabanya.hu</p>
     </footer>
 
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Kép hozzáadás</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="file" id="fajl" name="fajl" class="fajl" accept=".png, .jpeg", .jpg, .svg />
+                    <label for="Válasz kategóriát:"></label>
+                    <select name="kategoria" id="kategoria">
+                        <option value="taj">Táj</option>
+                        <option value="allat">Állat</option>
+                        <!--<option value=""></option>-->
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bezárás</button>
+                    <button type="button" class="btn btn-primary">Feltöltés</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
 </body>
