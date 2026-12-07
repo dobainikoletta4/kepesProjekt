@@ -32,16 +32,19 @@ a {
 
 a:hover {
     text-decoration: dotted;
-    color: rgb(163, 244, 255);
+    color: rgb(13, 119, 218);
 }
 
 footer,
 header {
-    background-color: gray;
+    background-color: rgb(58, 58, 58);
 }
 
-.keresosav,
-.keresosav:focus-visible {
+.keresosav {
     border-radius: 30px;
     border: solid gray 0.5px;
+}
+
+.kereses{
+    margin-left: 10px;
 }
