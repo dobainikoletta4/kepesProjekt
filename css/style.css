@@ -25,12 +25,12 @@ body {
     border-color: 0.1px solid #000;
 }
 
-a {
+a, .navbar-brand {
     text-decoration: none;
     color: #ffffff;
 }
 
-a:hover {
+a:hover, .navbar-brand:hover {
     text-decoration: dotted;
     color: rgb(13, 119, 218);
 }
@@ -38,6 +38,7 @@ a:hover {
 footer,
 header {
     background-color: rgb(58, 58, 58);
+    position: sticky;
 }
 
 .keresosav {
@@ -47,4 +48,19 @@ header {
 
 .kereses{
     margin-left: 10px;
+}
+
+.kep{
+    margin: 10px 10px;
+}
+
+h2{
+    color: #000 !important;
+    margin-top: 10px;
+}
+
+.navbar-brand{
+    font-size: 20px;
+    margin-top: 3px;
+    margin-left: 5px;
 }
