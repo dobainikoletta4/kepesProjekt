@@ -20,17 +20,19 @@ body {
     transition: 1s;
 }
 
-.fajl::file-selector-button:hover{
+.fajl::file-selector-button:hover {
     background-color: rgb(216, 216, 216);
     border-color: 0.1px solid #000;
 }
 
-a, .navbar-brand {
+a,
+.navbar-brand {
     text-decoration: none;
     color: #ffffff;
 }
 
-a:hover, .navbar-brand:hover {
+a:hover,
+.navbar-brand:hover {
     text-decoration: dotted;
     color: rgb(13, 119, 218);
 }
@@ -46,21 +48,22 @@ header {
     border: solid gray 0.5px;
 }
 
-.kereses{
+.kereses {
     margin-left: 10px;
 }
 
-.kep{
+.kep {
     margin: 10px 10px;
 }
 
-h2{
+h2 {
     color: #000 !important;
     margin-top: 10px;
 }
 
-.navbar-brand{
+.navbar-brand {
     font-size: 20px;
     margin-top: 3px;
     margin-left: 5px;
 }
+

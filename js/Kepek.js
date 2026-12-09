@@ -3,13 +3,12 @@ class Kepek {
     async getPictures() {
         try {
             var kepek = document.querySelector(".kepek");
-            kepek.innerHTML = "";
 
             var response = await fetch("https://picsum.photos/v2/list?page=1&limit=100");
             var data = await response.json();
             var hasznaltKepek = [];
 
-            for (let i = 0; i < 16; i++) {
+            for (let i = 0; i < 18; i++) {
                 var random;
 
                 do {
@@ -36,8 +35,16 @@ class Kepek {
             }
 
         } catch (error) {
-            alert(error);
+            alert(error + "Képek");
         }
+    }
+
+
+    torol(item)
+    { 
+        for(i in arr)
+           if(arr[i] == item)
+              arr.splice(i,1)
     }
 
 }
