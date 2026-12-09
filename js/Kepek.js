@@ -1,5 +1,9 @@
 class Kepek {
 
+    constructor() {
+        this.kategorizal = {}
+    }
+
     async getPictures() {
         try {
             var kepek = document.querySelector(".kepek");
@@ -30,8 +34,27 @@ class Kepek {
                 var oszlop = document.createElement("div");
                 oszlop.classList.add("col-12", "col-md-2", "col-lg-3");
 
+                var select = document.createElement("select")
+                select.classList.add("form-select", "mt-2")
+                select.innerHTML = `
+                        <option value="">-- Válassz kategóriát --</option>
+                        <option value="allatok">Állatok</option>
+                        <option value="etelek">Ételek</option>
+                        <option value="tajak">Tájak</option>
+                        <option value="grayscale">Grayscale</option>`
+
+                select.addEventListener("change", () => {
+                    this.kategorizal[kepAdat.id] = select.value;
+                })
+
+                var button = document.createElement("button")
+                button.classList.add("btn", "btn-success", "mentesGomb", "w-100", "mt-2")
+                button.innerHTML = "Mentés"
+
+
                 oszlop.appendChild(kep);
                 kepek.appendChild(oszlop);
+
             }
 
         } catch (error) {
@@ -40,12 +63,6 @@ class Kepek {
     }
 
 
-    torol(item)
-    { 
-        for(i in arr)
-           if(arr[i] == item)
-              arr.splice(i,1)
-    }
 
 }
 

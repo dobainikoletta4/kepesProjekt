@@ -1,21 +1,43 @@
 var kepek = new Kepek();
-kepek.getPictures();
+var feltoltes = new Feltoltes();
+var url = "";
 
+var kategoria = document.querySelector(".kategorizalo");
+var mentesGomb = document.querySelector(".mentesGomb");
 
-var modal = document.getElementById("myModal");
+async function betolt() {
+    await kepek.getPictures();
 
-// Get the image and insert it inside the modal - use its "alt" text as a caption
-var img = document.querySelector(".myImg");
-var modalImg = document.getElementById("img01");
-img.onclick = function(){
-  modal.style.display = "block";
-  modalImg.src = this.src;
+    document.querySelectorAll(".kep").forEach(function (kepElem) {
+        var gomb = document.createElement("button");
+        var gombok = document.createElement("div");
+
+        gomb.type = "button";
+        gomb.textContent = "Kategorizálás";
+        gomb.classList.add("btn", "btn-info", "mt-2");
+
+        gomb.setAttribute("data-bs-toggle", "modal");
+        gomb.setAttribute("data-bs-target", "#kategoriaModal");
+
+        gomb.addEventListener("click", function () {
+            url = kepElem.src;
+        });
+
+        gombok.appendChild(gomb);
+        kepElem.parentElement.appendChild(gombok);
+    });
 }
 
-// Get the <span> element that closes the modal
-var span = document.getElementsByClassName("close")[0];
+mentesGomb.addEventListener("click", function () {
+    if (kategoria.value === "") {
+        alert("Válassz kategóriát!");
+        return;
+    }
 
-// When the user clicks on <span> (x), close the modal
-span.onclick = function() {
-  modal.style.display = "none";
-}
+    feltoltes.kepekfeltolt({
+        kep: url,
+        kategoria: kategoria.value
+    });
+});
+
+betolt();
