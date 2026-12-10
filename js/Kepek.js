@@ -109,6 +109,51 @@ class Kepek {
         }
     }
 
+    async getTajKep() {
+        try {
+            var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+            var data = await response.json()
+            document.querySelector(".tajakKepek").innerHTML = ""
+
+            for (let i = 0; i < data.length; i++) {
+                var kep = data[i]
+
+                if (kep.kategoria === "etelek") {
+                    document.querySelector(".tajakKepek").innerHTML += `
+                <div class="col-12 col-md-2 col-lg-3">
+                    <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
+                </div>`
+
+
+                }
+            }
+        } catch (error) {
+            alert(error + " Tájas képek")
+        }
+    }
+
+    async getGrayScaleKep() {
+        try {
+            var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+            var data = await response.json()
+            document.querySelector(".grayscaleKepek").innerHTML = ""
+
+            for (let i = 0; i < data.length; i++) {
+                var kep = data[i]
+
+                if (kep.kategoria === "grayscale") {
+                    document.querySelector(".grayscaleKepek").innerHTML += `
+                <div class="col-12 col-md-2 col-lg-3">
+                    <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
+                </div>`
+
+
+                }
+            }
+        } catch (error) {
+            alert(error + " Tájas képek")
+        }
+    }
 
 }
 
