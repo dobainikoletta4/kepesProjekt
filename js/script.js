@@ -1,11 +1,13 @@
 var kategoria = document.querySelector(".kategorizalo");
 var mentesGomb = document.querySelector(".mentesGomb");
+var kivalasztottUrl;
+var kivalasztottAuthor;
 
 var fooldal = document.querySelector(".fooldal")
 var kepSav = document.querySelector(".kepek")
 var allatKepSav = document.querySelector(".allatokKepek")
 var etelKepSav = document.querySelector(".etelekKepek")
-var tajKepSav = document.querySelector(".tajKepek")
+var tajKepSav = document.querySelector(".tajakKepek")
 var grayScaleKepSav = document.querySelector(".grayscaleKepek")
 
 
@@ -19,7 +21,7 @@ async function getPictures() {
             var hasznaltKepek = [];
 
 
-            for (let i = 0; i < 21; i++) {
+            for (let i = 0; i < 18; i++) {
                 do {
                     random = Math.floor(Math.random() * data.length);
                 } while (hasznaltKepek.includes(random));
@@ -37,17 +39,12 @@ async function getPictures() {
                 var kepek1 = new Kepek(id, url, author, height, width);
                 console.log(i)
                 kepek.innerHTML += `
-            <div class="kep col-md-2 col-sm-12 px-2 d-flex justify-content-center align-items-center">
+            <div class="kep col-12 col-sm-6 col-lg-3 px-2 mb-3">
                 <div>
                     <img src="${kepek1.getUrl()}" alt="${kepek1.getAuthor()}" title="${kepek1.getAuthor()}" class="img-fluid rounded-3">
-                    <button type="button" class="btn btn-success mentesGomb w-100 mt-2" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
-                </div>
+                    <button type="button" class="btn btn-success w-100 mt-2" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
+                </div>    
             </div>`
-
-                document.querySelector("select").addEventListener("change", () => {
-                    this.kategorizal[kepek1.getId()] = select.value;
-                })
-
             }
         }
 
@@ -67,7 +64,7 @@ async function getAllatokKep() {
 
             if (kep.kategoria === "allatok") {
                 document.querySelector(".allatokKepek").innerHTML += `
-                <div class="col-12 col-md-2 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3 mb-3">
                     <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
                 </div>`
             }
@@ -88,7 +85,7 @@ async function getEtelKep() {
 
             if (kep.kategoria === "etelek") {
                 document.querySelector(".etelekKepek").innerHTML += `
-                <div class="col-12 col-md-2 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3 mb-3">
                     <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
                 </div>`
 
@@ -111,7 +108,7 @@ async function getTajKep() {
 
             if (kep.kategoria === "tajak") {
                 document.querySelector(".tajakKepek").innerHTML += `
-                <div class="col-12 col-md-2 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3 mb-3">
                     <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
                 </div>`
 
@@ -134,7 +131,7 @@ async function getGrayScaleKep() {
 
             if (kep.kategoria === "grayscale") {
                 document.querySelector(".grayscaleKepek").innerHTML += `
-                <div class="col-12 col-md-2 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3 mb-3">
                     <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
                 </div>`
 
@@ -169,40 +166,45 @@ async function betolt() {
     }
 }
 
-async function kepekfeltolt(kep) {
+async function save(kep, cim) {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto", {
-            method: "POST",
-            headers: {
-                "Content-type": "application/json"
-            },
-            body: JSON.stringify(kep)
-        })
-
-        var data = await response.json()
-
-        if (data["message"] == "Data Created") {
-            alert("Adat mentve!")
-        }
-    }
-    catch (error) {
-        alert(error)
-    }
-}
-
-if (mentesGomb && kategoria) {
-    mentesGomb.addEventListener("click", function () {
         if (kategoria.value === "") {
             alert("Válassz kategóriát!");
             return;
         }
 
-        kepekfeltolt({
-            kep: kepek1.getUrl(),
-            kategoria: kategoria.value,
-            title: kepek1.getAuthor()
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({
+                kep: kep,
+                kategoria: kategoria.value,
+                title: cim
+            })
         });
+
+        var data = await response.json();
+
+        if (data["message"] == "Data Created") {
+            alert("Adat sikeresen mentve!");
+        }
+
+    } catch (error) {
+        alert(error);
+    }
+}
+
+if (mentesGomb) {
+    mentesGomb.addEventListener("click", function () {
+        if (kivalasztottUrl == null) {
+            alert("Válassz képet!");
+            return;
+        }
+
+        save(kivalasztottUrl, kivalasztottAuthor);
     });
 }
+
 betolt();
-getPictures();

@@ -6,7 +6,6 @@ class Kepek {
     #width;
 
     constructor(id, url, author, height, width) {
-        this.kategorizal = {}
         this.setId(id);
         this.setUrl(url);
         this.setAuthor(author);
