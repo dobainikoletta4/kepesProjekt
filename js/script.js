@@ -20,7 +20,7 @@ async function getPictures() {
         var hasznaltKepek = [];
 
 
-        for (let i = 0; i < 20; i++) {
+        for (let i = 0; i < 21; i++) {
             do {
                 random = Math.floor(Math.random() * data.length);
             } while (hasznaltKepek.includes(random));
@@ -28,44 +28,33 @@ async function getPictures() {
             hasznaltKepek.push(random);
 
             var kepAdat = data[random];
-            var kep = document.createElement("img");
             var random = Math.floor(Math.random() * data.length);
-            var kepAdat = data[random];
             var width = 500;
             var height = 400;
 
-            var url = kep.src = `https://picsum.photos/id/${kepAdat.id}/500/400`;
-            var author = kep.alt = kepAdat.author;
             var id = kepAdat.id
-
-            kep.title = kepAdat.author;
-            kep.classList.add("img-fluid", "rounded-3", "kep");
-            
-            var kepek = new Kepek(id, url, author, height, width);
-
-            var oszlop = document.createElement("div");
-            oszlop.classList.add("col-12", "col-md-2", "col-lg-3");
-
-            var select = document.createElement("select")
-            select.classList.add("form-select", "mt-2")
-            select.innerHTML = `
+            var url = `https://picsum.photos/id/${id}/${width}/${height}`;
+            var author = kepAdat.author;
+            var kepek1 = new Kepek(id, url, author, height, width);
+            console.log(i)
+            kepek.innerHTML += `
+            <div class="kep col-md-2 col-sm-12 px-2 d-flex justify-content-center align-items-center">
+                <div>
+                    <img src="${kepek1.getUrl()}" alt="${kepek1.getAuthor()}" title="${kepek1.getAuthor()}" class="img-fluid rounded-3">
+                    <select class="form-select mt-2">
                         <option value="">-- Válassz kategóriát --</option>
                         <option value="allatok">Állatok</option>
                         <option value="etelek">Ételek</option>
                         <option value="tajak">Tájak</option>
-                        <option value="grayscale">Grayscale</option>`
+                        <option value="grayscale">Grayscale</option>
+                    </select>
+                    <button type="button" class="btn btn-success mentesGomb w-100 mt-2">Mentés</button>
+                </div>
+            </div>`
 
-            select.addEventListener("change", () => {
-                this.kategorizal[kepAdat.id] = select.value;
+            document.querySelector("select").addEventListener("change", () => {
+                this.kategorizal[kepek1.getId()] = select.value;
             })
-
-            var button = document.createElement("button")
-            button.classList.add("btn", "btn-success", "mentesGomb", "w-100", "mt-2")
-            button.innerHTML = "Mentés"
-
-
-            oszlop.appendChild(kep);
-            kepek.appendChild(oszlop);
 
         }
 
@@ -137,3 +126,4 @@ if (mentesGomb && kategoria) {
     });
 }
 betolt();
+getPictures();
