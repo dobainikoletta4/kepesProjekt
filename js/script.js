@@ -1,7 +1,15 @@
 var kategoria = document.querySelector(".kategorizalo");
 var mentesGomb = document.querySelector(".mentesGomb");
+var kepReset = document.querySelector(".kepReset")
+var kepResetModal = document.querySelector(".kepResetModal")
+var modalKepek = document.querySelector(".modalKepek")
+var feltoltGomb = document.querySelector(".feltolt")
+var titleInput = document.querySelector(".titleInput")
+
+var modalKepUrl;
 var kivalasztottUrl;
 var kivalasztottAuthor;
+
 
 var fooldal = document.querySelector(".fooldal")
 var kepSav = document.querySelector(".kepek")
@@ -16,7 +24,7 @@ async function getPictures() {
         if (fooldal) {
             var kepek = document.querySelector(".kepek");
             var random;
-            var response = await fetch("https://picsum.photos/v2/list?page=1&limit=1000");
+            var response = await fetch("https://picsum.photos/v2/list?page=1&limit=100");
             var data = await response.json();
             var hasznaltKepek = [];
 
@@ -37,7 +45,6 @@ async function getPictures() {
                 var url = `https://picsum.photos/id/${id}/${width}/${height}`;
                 var author = kepAdat.author;
                 var kepek1 = new Kepek(id, url, author, height, width);
-                console.log(i)
                 kepek.innerHTML += `
             <div class="kep col-12 col-sm-6 col-lg-3 px-2 mb-3">
                 <div>
@@ -51,6 +58,54 @@ async function getPictures() {
     } catch (error) {
         alert(error + " Képek");
     }
+}
+
+async function modalKepBetolt() {
+    try {
+        var response = await fetch("https://picsum.photos/v2/list?page=1&limit=100");
+        var data = await response.json();
+        var hasznaltKepek = [];
+
+        modalKepek.innerHTML = "";
+
+        for (var i = 0; i < 12; i++) {
+            var random;
+
+            do {
+                random = Math.floor(Math.random() * data.length);
+            } while (hasznaltKepek.includes(random));
+
+            hasznaltKepek.push(random);
+
+            var kep = data[random];
+            var title = titleInput.value
+            var url = "https://picsum.photos/id/" + kep.id + "/200/150";
+
+            modalKepek.innerHTML += `
+                <div class="col-4 mb-2">
+                    <img
+                        src="${url}"
+                        class="img-fluid rounded-3 modalKep"
+                        alt="${title}"
+                        onclick="kivalasztKep('${url}', this)"
+                    >
+                </div>
+            `;
+        }
+    }
+    catch (error) {
+        alert(error + " Modal kép")
+    }
+}
+
+function kivalasztKep(url, kep) {
+    modalKepUrl = url
+    var kepek = document.querySelectorAll(".modalKep")
+    for (let i = 0; i < kepek.length; i++) {
+        kepek[i].classList.remove("valasztott")
+    }
+
+    kep.classList.add("valasztott")
 }
 
 async function getAllatokKep() {
@@ -143,11 +198,16 @@ async function getGrayScaleKep() {
     }
 }
 
+if (modalKepek) {
+    modalKepBetolt()
+}
+
 async function betolt() {
 
     if (kepSav) {
         await getPictures();
     }
+
 
     else if (allatKepSav) {
         await getAllatokKep()
@@ -205,6 +265,20 @@ if (mentesGomb) {
 
         save(kivalasztottUrl, kivalasztottAuthor);
     });
+}
+
+if (kepReset) {
+    kepReset.addEventListener("click", () => {
+        document.querySelector(".kepek").innerHTML = ""
+        getPictures()
+    })
+}
+
+if (kepResetModal){
+    kepResetModal.addEventListener("click", () => {
+        document.querySelector(".modalKepek").innerHTML = ""
+        modalKepBetolt()
+    })
 }
 
 betolt();
