@@ -11,26 +11,27 @@
 
 <body class="p-2 text-white">
     <header>
-        <nav class="navbar rounded-2 ">
-            <div class="container-fluid ">
-                <a class="navbar-brand" href="index.html" target="_self">
-                    <img src="képek/logo.webp" alt="" width="35" height="35" class="d-inline-block align-text-top">
-                    Pixora
-                </a>
-                <a href="allatok.html" target="_self">Állatok</a>
-                <a href="etelek.html" target="_self">Ételek</a>
-                <a href="tajak.html" target="_self">Tájak</a>
-                <a href="grayscale.html" target="_self">Grayscale</a>
-                <a href="egyeb.html" target="_self">Egyéb</a>
-                <div class="d-flex">
-                    <input type="search" class="form-control keresosav" placeholder="Állatok">
-                    <button class="btn btn-primary kereses" type="button">Keresés</button>
+        <div class="p-5">
+            <nav class="navbar rounded-2 fixed-top">
+                <div class="container-fluid ">
+                    <a class="navbar-brand" href="index.html" target="_self">
+                       <img src="képek/logo.webp" alt="" width="35" height="35" class="d-inline-block align-text-center"><span class="fs-4 text-center">Pixora</span>
+                    </a>
+                    <a href="allatok.html" target="_self">Állatok</a>
+                    <a href="etelek.html" target="_self">Ételek</a>
+                    <a href="tajak.html" target="_self">Tájak</a>
+                    <a href="grayscale.html" target="_self">Grayscale</a>
+                    <a href="egyeb.html" target="_self">Egyéb</a>
+                    <div class="d-flex">
+                        <input type="search" class="form-control keresosav" placeholder="Állatok">
+                        <button class="btn btn-primary kereses" type="button">Keresés</button>
+                    </div>
+                    <button class="btn btn-primary rounded-circle" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">+</button>
                 </div>
-                <button class="btn btn-primary rounded-circle" data-bs-toggle="modal"
-                    data-bs-target="#exampleModal">+</button>
-            </div>
 
-        </nav>
+            </nav>
+        </div>
     </header>
     <main class="container">
         <section>
@@ -43,7 +44,7 @@
     </footer>
 
 
-<!-------------------------------------------------------------------- FELTÖLTÉS MODAL ----------------------------------------------------------------------------------->
+    <!-------------------------------------------------------------------- FELTÖLTÉS MODAL ----------------------------------------------------------------------------------->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -102,7 +103,8 @@
                 <div class="modal-footer">
 
                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Bezárás</button>
-                    <button type="button" class="btn btn-primary modalMentesGomb" data-bs-dismiss="modal">Feltöltés</button>
+                    <button type="button" class="btn btn-primary modalMentesGomb"
+                        data-bs-dismiss="modal">Feltöltés</button>
                 </div>
             </div>
         </div>
