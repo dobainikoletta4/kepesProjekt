@@ -1,4 +1,3 @@
-var kategoria = document.querySelector(".kategorizalo");
 var mentesGomb = document.querySelector(".mentesGomb");
 var kepReset = document.querySelector(".kepReset")
 var kepResetModal = document.querySelector(".kepResetModal")
@@ -13,6 +12,7 @@ var kivalasztottAuthor;
 
 var fooldal = document.querySelector(".fooldal")
 var kepSav = document.querySelector(".kepek")
+var kedvencekSav = document.querySelector(".kedvencek")
 var allatKepSav = document.querySelector(".allatokKepek")
 var etelKepSav = document.querySelector(".etelekKepek")
 var tajKepSav = document.querySelector(".tajakKepek")
@@ -49,7 +49,9 @@ async function getPictures() {
             <div class="kep col-12 col-sm-6 col-lg-3 px-2 mb-3">
                 <div>
                     <img src="${kepek1.getUrl()}" alt="${kepek1.getAuthor()}" title="${kepek1.getAuthor()}" class="img-fluid rounded-3">
-                    <button type="button" class="btn btn-success w-100 mt-2" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
+                    <div class="d-flex gap-2 mt-2">
+                    <button type="button" class="btn btn-success flex-fill w-50" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
+                    <button type="button" class="btn btn-info flex-fill w-50" onclick="kedvencekMentes('${kepek1.getUrl()}','${kepek1.getAuthor()}')">Tetszik</button>
                 </div>    
             </div>`
             }
@@ -206,7 +208,6 @@ async function betolt() {
         await getPictures();
     }
 
-
     else if (allatKepSav) {
         await getAllatokKep()
     }
@@ -221,6 +222,10 @@ async function betolt() {
 
     else if (grayScaleKepSav) {
         await getGrayScaleKep()
+    }
+
+    if (kedvencekSav) {
+        await getKedvencek()
     }
 }
 
@@ -250,6 +255,46 @@ async function save(kep, cim) {
         }
 
     } catch (error) {
+        alert(error);
+    }
+}
+
+async function kedvencekMentes(kep, cim) {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({
+                kep: kep,
+                title: cim
+            })
+        });
+        var data = await response.json();
+
+        if (data["message"] == "Data created") {
+            alert("Adat sikeresen mentve!");
+            await getKedvencek();
+        }
+    } catch (error) {
+        alert(error);
+    }
+}
+
+async function getKedvencek() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek");
+        var data = await response.json();
+        document.querySelector(".kedvencek").innerHTML = "";
+
+        for (let i = 0; i < data.length; i++) {
+            const kep = data[i];
+            document.querySelector(".kedvencek").innerHTML += `<div class="col-12 col-sm-6 col-lg-3 mb-3 kep">
+                <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+            </div>`;
+        }
+    }catch(error){
         alert(error);
     }
 }
