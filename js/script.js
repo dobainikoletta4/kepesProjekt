@@ -324,7 +324,7 @@ async function save(url, title, kategoriaValue) {
 
 async function kedvencekMentes(kep, cim) {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek", {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek", {
             method: "POST",
             headers: {
                 "Content-type": "application/json"
@@ -347,7 +347,7 @@ async function kedvencekMentes(kep, cim) {
 
 async function getKedvencek() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek");
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek");
         var data = await response.json();
         document.querySelector(".kedvencek").innerHTML = "";
 
