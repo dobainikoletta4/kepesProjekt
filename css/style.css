@@ -73,6 +73,9 @@ h2 {
 
 .kep {
     padding: 10px;
+    background-color: rgba(128, 128, 128, 0.2);
+    border-radius: 20px;
+    margin: 5px;
 }
 
 .kep img {

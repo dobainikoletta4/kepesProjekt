@@ -22,6 +22,7 @@
                 <a href="etelek.html" target="_self">Ételek</a>
                 <a href="tajak.html" target="_self">Tájak</a>
                 <a href="grayscale.html" target="_self">Grayscale</a>
+                <a href="egyeb.html" target="_self">Egyéb</a>
                 <div class="d-flex">
                     <input type="search" class="form-control keresosav" placeholder="Állatok">
                     <button class="btn btn-primary kereses" type="button">Keresés</button>
@@ -50,7 +51,7 @@
         <p>2026 &copy; Minden jog fenntartva! &bull; bankitatabanya.hu</p>
     </footer>
 
-
+<!-------------------------------------------------------------------- FELTÖLTÉS MODAL ----------------------------------------------------------------------------------->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -67,14 +68,12 @@
                                 Képgyűjtemény
                             </button>
                         </li>
-
                         <li class="nav-item">
                             <button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#feltolt">
                                 Kép feltöltés
                             </button>
                         </li>
                     </ul>
-
                     <div class="tab-content p-3">
                         <div class="tab-pane fade show active" id="kepGyujtemeny">
                             <div>
@@ -85,7 +84,6 @@
                             <p></p>
                             <div class="row modalKepek"></div>
                         </div>
-
                         <div class="tab-pane fade" id="feltolt">
                             <label></label>
                             <input type="file" id="fajl" class="fajl" accept="image/*">
@@ -104,20 +102,22 @@
                                 <option value="etelek">Ételek</option>
                                 <option value="tajak">Tájak</option>
                                 <option value="grayscale">Grayscale</option>
+                                <option value="egyeb">Egyéb</option>
                             </select>
                         </div>
                     </div>
-
                 </div>
                 <div class="modal-footer">
 
                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Bezárás</button>
-                    <button type="button" class="btn btn-primary" class="feltoltes">Feltöltés</button>
+                    <button type="button" class="btn btn-primary modalMentesGomb" data-bs-dismiss="modal">Feltöltés</button>
                 </div>
             </div>
         </div>
     </div>
 
+
+ <!-------------------------------------------------------------------- KATEGORIZÁLÓ MODAL ----------------------------------------------------------------------------------->
     <div class="modal fade" id="kategoriaModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -132,6 +132,7 @@
                         <option value="etelek">Ételek</option>
                         <option value="tajak">Tájak</option>
                         <option value="grayscale">Grayscale</option>
+                        <option value="egyeb">Egyéb</option>
                     </select>
                 </div>
                 <div class="modal-footer">
