@@ -7,6 +7,7 @@ var feltoltGomb = document.querySelector(".feltolt")
 var titleInput = document.querySelector(".titleInput")
 var selectInput = document.querySelector(".selectInput")
 var fajlInput = document.querySelector(".fajl")
+var kategorizalo = document.querySelector(".kategorizalo");
 
 
 var modalKepUrl;
@@ -54,10 +55,10 @@ async function getPictures() {
             <div class="kep col-12 col-sm-6 col-lg-3 px-2 mb-3">
                 <div>
                     <img src="${kepek1.getUrl()}" alt="${kepek1.getAuthor()}" title="${kepek1.getAuthor()}" class="img-fluid rounded-3">
-                    <div class="d-flex gap-2 mt-2">
+                    <div class="mt-2 gap-3">
                         <p class="fw-bold text-black mt-2 text-center">${kepek1.getAuthor()}<p>
-                        <button type="button" class="btn btn-success flex-fill w-50" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
-                        <button type="button" class="btn btn-info flex-fill w-50" onclick="kedvencekMentes('${kepek1.getUrl()}','${kepek1.getAuthor()}')">Tetszik</button>
+                        <button type="button" class="btn btn-success flex-fill w-100" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
+                        <button type="button" class="btn btn-info flex-fill w-100 mt-2" onclick="kedvencekMentes('${kepek1.getUrl()}','${kepek1.getAuthor()}')">Tetszik</button>
                     </div>
                 </div>    
             </div>`
@@ -68,6 +69,30 @@ async function getPictures() {
         alert(error + " Képek");
     }
 }
+
+async function kedvencekMentes(kep, cim) {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({
+                kep: kep,
+                title: cim
+            })
+        });
+        var data = await response.json();
+
+        if (data["message"] == "Data created") {
+            alert("Adat sikeresen mentve!");
+            await getKedvencek();
+        }
+    } catch (error) {
+        alert(error);
+    }
+}
+
 // ---------------------------------------------------- FELTÖLT MODALHOZ  ---------------------------------------------------- //
 async function modalKepBetolt() {
     try {
@@ -247,7 +272,22 @@ async function getEgyebKep() {
     }
 }
 
+async function getKedvencek() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek");
+        var data = await response.json();
+        document.querySelector(".kedvencek").innerHTML = "";
 
+        for (let i = 0; i < data.length; i++) {
+            const kep = data[i];
+            document.querySelector(".kedvencek").innerHTML += `<div class="col-12 col-sm-6 col-lg-3 mb-3 kep">
+                <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+            </div>`;
+        }
+    } catch (error) {
+        alert(error);
+    }
+}
 
 
 
@@ -281,7 +321,7 @@ async function betolt() {
 
     if (kedvencekSav) {
         await getKedvencek()
-    
+
 
     }
 }
@@ -322,45 +362,9 @@ async function save(url, title, kategoriaValue) {
     }
 }
 
-async function kedvencekMentes(kep, cim) {
-    try {
-        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek", {
-            method: "POST",
-            headers: {
-                "Content-type": "application/json"
-            },
-            body: JSON.stringify({
-                kep: kep,
-                title: cim
-            })
-        });
-        var data = await response.json();
 
-        if (data["message"] == "Data created") {
-            alert("Adat sikeresen mentve!");
-            await getKedvencek();
-        }
-    } catch (error) {
-        alert(error);
-    }
-}
 
-async function getKedvencek() {
-    try {
-        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek");
-        var data = await response.json();
-        document.querySelector(".kedvencek").innerHTML = "";
-
-        for (let i = 0; i < data.length; i++) {
-            const kep = data[i];
-            document.querySelector(".kedvencek").innerHTML += `<div class="col-12 col-sm-6 col-lg-3 mb-3 kep">
-                <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-            </div>`;
-        }
-    }catch(error){
-        alert(error);
-    }
-}// ---------------------------------------------------- FÁJL MENTÉS ---------------------------------------------------- //
+// ---------------------------------------------------- FÁJL MENTÉS ---------------------------------------------------- //
 
 if (modalMentesGomb) {
     modalMentesGomb.addEventListener("click", function () {
@@ -383,7 +387,7 @@ if (modalMentesGomb) {
 
         reader.readAsDataURL(fajl)
 
-        kategoria.value = ""
+        kategorizalo.value = ""
         titleInput.value = ""
     })
 }
@@ -396,9 +400,9 @@ if (mentesGomb) {
         }
 
 
-        save(kivalasztottUrl, kivalasztottAuthor, kategoria.value);
+        save(kivalasztottUrl, kivalasztottAuthor, kategorizalo.value);
 
-        kategoria.value = ""
+        kategorizalo.value = ""
     });
 }
 
