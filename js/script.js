@@ -362,8 +362,40 @@ async function save(url, title, kategoriaValue) {
     }
 }
 
+async function kedvencekMentes(kep, cim) {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({
+                kep: kep,
+                title: cim
+            })
+        });
+        var data = await response.json();
+    }catch(error){
+        alert(error);
+    }
+};    
 
+async function getKedvencek() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek");
+        var data = await response.json();
+        document.querySelector(".kedvencek").innerHTML = "";
 
+        for (let i = 0; i < data.length; i++) {
+            const kep = data[i];
+            document.querySelector(".kedvencek").innerHTML += `<div class="col-12 col-sm-6 col-lg-3 mb-3 kep">
+                <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+            </div>`;
+        }
+    }catch(error){
+        alert(error);
+    }
+}
 // ---------------------------------------------------- FÁJL MENTÉS ---------------------------------------------------- //
 
 if (modalMentesGomb) {
