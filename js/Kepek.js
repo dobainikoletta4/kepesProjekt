@@ -14,10 +14,7 @@ class Kepek {
     }
 
     setId(id){
-        if (this.#id < 0) {
-            this.#id = 1;
-        }
-        this.#id = id;
+        this.#id = id < 0 ? 1 : id
     }
 
     setUrl(url){
@@ -29,17 +26,11 @@ class Kepek {
     }
 
     setHeight(height){
-        if (this.#height < 0) {
-            this.#height = 400;
-        }
-        this.#height = height;
+        this.#height = height < 0 ? 400 : height;
     }
 
     setWidth(width){
-        if (this.#width < 0) {
-            this.#width = 500;
-        }
-        this.#width = width;
+        this.#width = width < 0 ? 500 : width;
     }
 
     getId(){
