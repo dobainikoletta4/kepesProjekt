@@ -38,7 +38,7 @@ async function getPictures() {
             var hasznaltKepek = [];
 
 
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 21; i++) {
                 do {
                     random = Math.floor(Math.random() * data.length);
                 } while (hasznaltKepek.includes(random));
@@ -54,45 +54,45 @@ async function getPictures() {
                 var url = `https://picsum.photos/id/${id}/${width}/${height}`;
                 var author = kepAdat.author;
                 kepek1 = new Kepek(id, url, author, height, width);
+
                 kepek.innerHTML += `
-            <div class="kep col-12 col-sm-6 col-lg-3 px-2 mb-3">
-                <div>
-                    <img src="${kepek1.getUrl()}" alt="${kepek1.getAuthor()}" title="${kepek1.getAuthor()}" class="img-fluid rounded-3">
-                    <div class="mt-2 gap-3">
-                        <p class="fw-bold text-black mt-2 text-center">${kepek1.getAuthor()}<p>
-                        <button type="button" class="btn btn-success flex-fill w-100" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
-                        <button type="button" class="btn btn-info flex-fill w-100 mt-2" onclick="kedvencekMentes('${kepek1.getUrl()}','${kepek1.getAuthor()}')">Tetszik</button>
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="kepKartya w-100 p-3 rounded-3">
+
+                        <img src="${kepek1.getUrl()}"
+                            class="img-fluid rounded-3 w-100"
+                            title="${kepek1.getAuthor()}"
+                            alt="${kepek1.getAuthor()}">
+
+                        <p class="fw-bold text-black mt-3 text-center">
+                            ${kepek1.getAuthor()}
+                        </p>
+
+                        <div class="d-flex gap-2 w-100">
+
+                            <button type="button"
+                                class="btn btn-success w-50"
+                                onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'"
+                                data-bs-toggle="modal"
+                                data-bs-target="#kategoriaModal">
+                                Kategorizálás
+                            </button>
+
+                            <button type="button"
+                                class="btn btn-info w-50"
+                                onclick="kedvencekMentes('${kepek1.getUrl()}','${kepek1.getAuthor()}')">
+                                Tetszik
+                            </button>
+
+                        </div>
                     </div>
-                </div>    
-            </div>`
+                </div>
+            `;
             }
         }
 
     } catch (error) {
         alert(error + " Képek");
-    }
-}
-
-async function kedvencekMentes(kep, cim) {
-    try {
-        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek", {
-            method: "POST",
-            headers: {
-                "Content-type": "application/json"
-            },
-            body: JSON.stringify({
-                kep: kep,
-                title: cim
-            })
-        });
-        var data = await response.json();
-
-        if (data["message"] == "Data created") {
-            alert("Adat sikeresen mentve!");
-            await getKedvencek();
-        }
-    } catch (error) {
-        alert(error);
     }
 }
 
@@ -163,12 +163,20 @@ async function getAllatokKep() {
 
             if (kep.kategoria === "allatok") {
                 document.querySelector(".allatokKepek").innerHTML += `
-                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
-                    <div>
-                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="kepKartya w-100 p-3 rounded-3">
+
+                        <img src="${kep.kep}"
+                        class="img-fluid rounded-3 w-100"
+                        title="${kep.title}"
+                        alt="${kep.title}">
+
+                        <p class="fw-bold text-black mt-3 text-center">
+                        ${kep.title}
+                        </p>
                     </div>
-                </div>`
+                </div>
+            `;
 
             }
         }
@@ -188,14 +196,20 @@ async function getEtelKep() {
 
             if (kep.kategoria === "etelek") {
                 document.querySelector(".etelekKepek").innerHTML += `
-                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
-                    <div>
-                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="kepKartya w-100 p-3 rounded-3">
+
+                        <img src="${kep.kep}"
+                        class="img-fluid rounded-3 w-100"
+                        title="${kep.title}"
+                        alt="${kep.title}">
+
+                        <p class="fw-bold text-black mt-3 text-center">
+                        ${kep.title}
+                        </p>
                     </div>
-                </div>`
-
-
+                </div>
+            `;
             }
         }
     } catch (error) {
@@ -214,12 +228,20 @@ async function getTajKep() {
 
             if (kep.kategoria === "tajak") {
                 document.querySelector(".tajakKepek").innerHTML += `
-                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
-                    <div>
-                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="kepKartya w-100 p-3 rounded-3">
+
+                        <img src="${kep.kep}"
+                        class="img-fluid rounded-3 w-100"
+                        title="${kep.title}"
+                        alt="${kep.title}">
+
+                        <p class="fw-bold text-black mt-3 text-center">
+                        ${kep.title}
+                        </p>
                     </div>
-                </div>`
+                </div>
+            `;
             }
         }
     } catch (error) {
@@ -238,12 +260,20 @@ async function getGrayScaleKep() {
 
             if (kep.kategoria === "grayscale") {
                 document.querySelector(".grayscaleKepek").innerHTML += `
-                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
-                    <div>
-                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="kepKartya w-100 p-3 rounded-3">
+
+                        <img src="${kep.kep}"
+                        class="img-fluid rounded-3 w-100"
+                        title="${kep.title}"
+                        alt="${kep.title}">
+
+                        <p class="fw-bold text-black mt-3 text-center">
+                        ${kep.title}
+                        </p>
                     </div>
-                </div>`
+                </div>
+            `;
             }
         }
     } catch (error) {
@@ -262,12 +292,20 @@ async function getEgyebKep() {
 
             if (kep.kategoria === "egyeb") {
                 document.querySelector(".egyebKepek").innerHTML += `
-                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
-                    <div>
-                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="kepKartya w-100 p-3 rounded-3">
+
+                        <img src="${kep.kep}"
+                        class="img-fluid rounded-3 w-100"
+                        title="${kep.title}"
+                        alt="${kep.title}">
+
+                        <p class="fw-bold text-black mt-3 text-center">
+                        ${kep.title}
+                        </p>
                     </div>
-                </div>`
+                </div>
+            `;
             }
         }
     } catch (error) {
@@ -372,8 +410,20 @@ async function getKedvencek() {
 
         for (let i = 0; i < data.length; i++) {
             const kep = data[i];
-            document.querySelector(".kedvencek").innerHTML += `<div class="col-12 col-sm-6 col-lg-3 mb-3 kep">
-                <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+            document.querySelector(".kedvencek").innerHTML += `
+            <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                <div class="kepKartya w-100 p-3 rounded-3">
+
+                    <img src="${kep.kep}"
+                    class="img-fluid rounded-3 w-100"
+                    title="${kep.title}"
+                    alt="${kep.title}">
+
+                    <p class="fw-bold text-black text-center">
+                        ${kep.title}
+                    </p>
+
+                </div>
             </div>`;
         }
     } catch (error) {
@@ -446,7 +496,13 @@ async function kereses() {
         var data = await response.json();
 
         var keresettSzo = (keresosav.value || "").toLowerCase().trim();
-        var kepek = document.querySelector(".kepek");
+        var kepek =
+            document.querySelector(".kepek") ||
+            document.querySelector(".allatokKepek") ||
+            document.querySelector(".etelekKepek") ||
+            document.querySelector(".tajakKepek") ||
+            document.querySelector(".grayscaleKepek") ||
+            document.querySelector(".egyebKepek");
 
         kepek.innerHTML = "";
         var talalat = 0;

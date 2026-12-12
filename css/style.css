@@ -16,7 +16,6 @@ body {
 
 .navbar {
     background-color: rgb(58, 58, 58);
-    min-height: 60px;
     padding: 10px 15px;
 }
 
@@ -24,45 +23,68 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
-a,
 .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.navbar a {
+    color: white;
     text-decoration: none;
-    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 10px;
 }
 
-.modal-header{
+.navbar a:hover,
+.navbar a.active {
+    color: #73d1fd;
+}
+
+@media (max-width: 768px) {
+    .navbar .container-fluid {
+        justify-content: center;
+    }
+
+    .navbar-brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+}
+
+.modal-header {
     background-color: rgb(58, 58, 58);
-    color: #ffffff;;
+    color: #ffffff;
+    ;
 }
 
-.modalKep{
+.modalKep {
     cursor: pointer;
 }
 
-.modalKep.valasztott{
+.modalKep.valasztott {
     border: 3px solid #0087b1;
 }
 
-a:hover,
-.navbar-brand:hover {
-    color: rgb(13, 119, 218);
-}
-
-.navbar-brand {
-    font-size: 20px;
-    margin: 0;
-}
-
-.keresosav, .titleInput, .selectInput {
+.keresosav,
+.titleInput,
+.selectInput {
     border-radius: 30px;
     border: solid #808080 0.5px;
     min-width: 100px;
 }
 
-.kereses, .titleInput {
+.kereses,
+.titleInput {
     margin-left: 10px;
 }
 
@@ -82,6 +104,53 @@ h2 {
     width: 100%;
     height: 200px;
     object-fit: cover;
+}
+
+.kepek,
+.kedvencek,
+.allatokKepek,
+.etelekKepek,
+.tajakKepek,
+.grayscaleKepek,
+.egyebKepek {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.kepKartya {
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.kepKartya img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.kepKartya p {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.kepKartya .d-flex {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.kepKartya button {
+    flex: 1 1 50%;
+    width: 50%;
 }
 
 footer {
@@ -115,63 +184,4 @@ footer p {
 .fajl::file-selector-button:hover {
     background-color: rgb(216, 216, 216);
     border-color: #000;
-}
-
-@media screen and (max-width: 768px) {
-
-    body {
-        font-size: 16px;
-        padding-top: 120px;
-        padding-bottom: 60px;
-    }
-
-    .navbar .container-fluid {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .navbar-brand {
-        width: 100%;
-        text-align: center;
-    }
-
-    .navbar a:not(.navbar-brand) {
-        font-size: 14px;
-    }
-
-    .keresosav {
-        width: 130px;
-    }
-
-    .kereses {
-        margin-left: 5px;
-    }
-
-    footer p {
-        font-size: 12px;
-    }
-}
-
-@media screen and (max-width: 480px) {
-
-    body {
-        padding-top: 145px;
-    }
-
-    .navbar .container-fluid {
-        gap: 6px;
-    }
-
-    .navbar a:not(.navbar-brand) {
-        font-size: 12px;
-    }
-
-    .keresosav {
-        width: 110px;
-    }
-
-    .kereses {
-        font-size: 13px;
-    }
 }
