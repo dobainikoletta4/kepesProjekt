@@ -2,7 +2,7 @@
 
 body {
     font-family: "Lato", sans-serif;
-    color: white;
+    color: #ffffff;
     font-size: 20px;
     line-height: 1.5;
 
@@ -33,6 +33,19 @@ a,
     color: #ffffff;
 }
 
+.modal-header{
+    background-color: rgb(58, 58, 58);
+    color: #ffffff;;
+}
+
+.modalKep{
+    cursor: pointer;
+}
+
+.modalKep.valasztott{
+    border: 3px solid #0087b1;
+}
+
 a:hover,
 .navbar-brand:hover {
     color: rgb(13, 119, 218);
@@ -43,13 +56,13 @@ a:hover,
     margin: 0;
 }
 
-.keresosav {
+.keresosav, .titleInput, .selectInput {
     border-radius: 30px;
-    border: solid gray 0.5px;
+    border: solid #808080 0.5px;
     min-width: 100px;
 }
 
-.kereses {
+.kereses, .titleInput {
     margin-left: 10px;
 }
 
