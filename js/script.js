@@ -21,7 +21,7 @@ async function getPictures() {
             var hasznaltKepek = [];
 
 
-            for (let i = 0; i < 18; i++) {
+            for (let i = 0; i < 20; i++) {
                 do {
                     random = Math.floor(Math.random() * data.length);
                 } while (hasznaltKepek.includes(random));
@@ -111,8 +111,6 @@ async function getTajKep() {
                 <div class="col-12 col-sm-6 col-lg-3 mb-3">
                     <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
                 </div>`
-
-
             }
         }
     } catch (error) {
