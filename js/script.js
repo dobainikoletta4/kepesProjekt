@@ -1,15 +1,19 @@
 var kategoria = document.querySelector(".kategorizalo");
 var mentesGomb = document.querySelector(".mentesGomb");
+var modalMentesGomb = document.querySelector(".modalMentesGomb")
 var kepReset = document.querySelector(".kepReset")
 var kepResetModal = document.querySelector(".kepResetModal")
 var modalKepek = document.querySelector(".modalKepek")
 var feltoltGomb = document.querySelector(".feltolt")
 var titleInput = document.querySelector(".titleInput")
+var selectInput = document.querySelector(".selectInput")
+var fajlInput = document.querySelector(".fajl")
+
 
 var modalKepUrl;
 var kivalasztottUrl;
 var kivalasztottAuthor;
-
+var kepek1 = new Kepek()
 
 var fooldal = document.querySelector(".fooldal")
 var kepSav = document.querySelector(".kepek")
@@ -17,8 +21,9 @@ var allatKepSav = document.querySelector(".allatokKepek")
 var etelKepSav = document.querySelector(".etelekKepek")
 var tajKepSav = document.querySelector(".tajakKepek")
 var grayScaleKepSav = document.querySelector(".grayscaleKepek")
+var egyebSav = document.querySelector(".egyebKepek")
 
-
+// ---------------------------------------------------- API HÍVÁS  ---------------------------------------------------- //
 async function getPictures() {
     try {
         if (fooldal) {
@@ -44,11 +49,12 @@ async function getPictures() {
                 var id = kepAdat.id
                 var url = `https://picsum.photos/id/${id}/${width}/${height}`;
                 var author = kepAdat.author;
-                var kepek1 = new Kepek(id, url, author, height, width);
+                kepek1 = new Kepek(id, url, author, height, width);
                 kepek.innerHTML += `
             <div class="kep col-12 col-sm-6 col-lg-3 px-2 mb-3">
                 <div>
                     <img src="${kepek1.getUrl()}" alt="${kepek1.getAuthor()}" title="${kepek1.getAuthor()}" class="img-fluid rounded-3">
+                    <p class="fw-bold text-black mt-2 text-center">${kepek1.getAuthor()}<p>
                     <button type="button" class="btn btn-success w-100 mt-2" onclick="kivalasztottUrl = '${url}'; kivalasztottAuthor = '${author}'" data-bs-toggle="modal" data-bs-target="#kategoriaModal">Kategorizálás</button>
                 </div>    
             </div>`
@@ -59,7 +65,7 @@ async function getPictures() {
         alert(error + " Képek");
     }
 }
-
+// ---------------------------------------------------- FELTÖLT MODALHOZ  ---------------------------------------------------- //
 async function modalKepBetolt() {
     try {
         var response = await fetch("https://picsum.photos/v2/list?page=1&limit=100");
@@ -108,6 +114,13 @@ function kivalasztKep(url, kep) {
     kep.classList.add("valasztott")
 }
 
+
+if (modalKepek) {
+    modalKepBetolt()
+}
+
+// ---------------------------------------------------- KÉPLEKÉRÉS  ---------------------------------------------------- //
+
 async function getAllatokKep() {
     try {
         var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
@@ -119,9 +132,13 @@ async function getAllatokKep() {
 
             if (kep.kategoria === "allatok") {
                 document.querySelector(".allatokKepek").innerHTML += `
-                <div class="col-12 col-sm-6 col-lg-3 mb-3">
-                    <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
+                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
+                    <div>
+                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                    </div>
                 </div>`
+
             }
         }
     } catch (error) {
@@ -140,8 +157,11 @@ async function getEtelKep() {
 
             if (kep.kategoria === "etelek") {
                 document.querySelector(".etelekKepek").innerHTML += `
-                <div class="col-12 col-sm-6 col-lg-3 mb-3">
-                    <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
+                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
+                    <div>
+                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                    </div>
                 </div>`
 
 
@@ -163,8 +183,11 @@ async function getTajKep() {
 
             if (kep.kategoria === "tajak") {
                 document.querySelector(".tajakKepek").innerHTML += `
-                <div class="col-12 col-sm-6 col-lg-3 mb-3">
-                    <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
+                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
+                    <div>
+                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                    </div>
                 </div>`
             }
         }
@@ -184,11 +207,12 @@ async function getGrayScaleKep() {
 
             if (kep.kategoria === "grayscale") {
                 document.querySelector(".grayscaleKepek").innerHTML += `
-                <div class="col-12 col-sm-6 col-lg-3 mb-3">
-                    <img src="${kep.kep}" class="img-fluid rounded-3 kep" title="${kep.title}" alt="${kep.title}">
+                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
+                    <div>
+                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                    </div>
                 </div>`
-
-
             }
         }
     } catch (error) {
@@ -196,9 +220,35 @@ async function getGrayScaleKep() {
     }
 }
 
-if (modalKepek) {
-    modalKepBetolt()
+async function getEgyebKep() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+        var data = await response.json()
+        document.querySelector(".egyebKepek").innerHTML = ""
+
+        for (let i = 0; i < data.length; i++) {
+            var kep = data[i]
+
+            if (kep.kategoria === "egyeb") {
+                document.querySelector(".egyebKepek").innerHTML += `
+                <div class="kep col-12 col-sm-6 col-lg-3 mb-3">
+                    <div>
+                        <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
+                        <p class="fw-bold text-black mt-2 text-center">${kep.title}<p>
+                    </div>
+                </div>`
+            }
+        }
+    } catch (error) {
+        alert(error + " Egyéb képek")
+    }
 }
+
+
+
+
+
+// ---------------------------------------------------- BETÖLTÉS & GOMBOK, MENTÉS  ---------------------------------------------------- //
 
 async function betolt() {
 
@@ -222,24 +272,34 @@ async function betolt() {
     else if (grayScaleKepSav) {
         await getGrayScaleKep()
     }
+
+    else if (egyebSav) {
+        await getEgyebKep()
+    }
 }
 
-async function save(kep, cim) {
+async function save(url, title, kategoriaValue) {
     try {
-        if (kategoria.value === "") {
-            alert("Válassz kategóriát!");
-            return;
+
+        if (!url) {
+            alert("Válassz képet")
+            return
         }
 
+        else if (kategoriaValue === "") {
+            alert("Válassz kategoriát!")
+            return
+        }
+        var nagyobbKepUrl = url.replace("200/150", "500/400")
         var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto", {
             method: "POST",
             headers: {
                 "Content-type": "application/json"
             },
             body: JSON.stringify({
-                kep: kep,
-                kategoria: kategoria.value,
-                title: cim
+                kep: nagyobbKepUrl,
+                kategoria: kategoriaValue,
+                title: title
             })
         });
 
@@ -254,6 +314,34 @@ async function save(kep, cim) {
     }
 }
 
+// ---------------------------------------------------- FÁJL MENTÉS ---------------------------------------------------- //
+
+if (modalMentesGomb) {
+    modalMentesGomb.addEventListener("click", function () {
+        var fajl = fajlInput.files[0]
+
+        if (!fajl) {
+            save(modalKepUrl, titleInput.value, selectInput.value)
+            return
+        }
+
+        var reader = new FileReader()
+
+        reader.onload = function () {
+            save(reader.result, titleInput.value, selectInput.value)
+        }
+
+        reader.onerror = function () {
+            alert("Nem lehet beolvasni a képet.")
+        }
+
+        reader.readAsDataURL(fajl)
+
+        kategoria.value = ""
+        titleInput.value = ""
+    })
+}
+
 if (mentesGomb) {
     mentesGomb.addEventListener("click", function () {
         if (kivalasztottUrl == null) {
@@ -261,7 +349,10 @@ if (mentesGomb) {
             return;
         }
 
-        save(kivalasztottUrl, kivalasztottAuthor);
+
+        save(kivalasztottUrl, kivalasztottAuthor, kategoria.value);
+
+        kategoria.value = ""
     });
 }
 
@@ -272,7 +363,7 @@ if (kepReset) {
     })
 }
 
-if (kepResetModal){
+if (kepResetModal) {
     kepResetModal.addEventListener("click", () => {
         document.querySelector(".modalKepek").innerHTML = ""
         modalKepBetolt()

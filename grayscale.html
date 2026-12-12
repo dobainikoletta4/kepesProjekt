@@ -21,6 +21,7 @@
                 <a href="etelek.html" target="_self">Ételek</a>
                 <a href="tajak.html" target="_self">Tájak</a>
                 <a href="grayscale.html" target="_self">Grayscale</a>
+                <a href="egyeb.html" target="_self">Egyéb</a>
                 <div class="d-flex">
                     <input type="search" class="form-control keresosav" placeholder="Állatok">
                     <button class="btn btn-primary kereses" type="button">Keresés</button>
@@ -42,26 +43,66 @@
     </footer>
 
 
+<!-------------------------------------------------------------------- FELTÖLTÉS MODAL ----------------------------------------------------------------------------------->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="exampleModalLabel">Kép hozzáadás</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        style="color: #ff0000;"></button>
                 </div>
                 <div class="modal-body">
-                    <input type="file" id="fajl" name="fajl" class="fajl" accept=".png, .jpeg, .jpg, .svg" />
-                    <label for="Válasz kategóriát:"></label>
-                    <select name="kategoria" id="kategoria">
-                        <option value="allatok">Állatok</option>
-                        <option value="etelek">Ételek</option>
-                        <option value="tajak">Tájak</option>
-                        <option value="grayscale">Grayscale</option>
-                    </select>
+                    <ul class="nav nav-underline">
+                        <li class="nav-item">
+                            <button class="nav-link active" type="button" data-bs-toggle="tab"
+                                data-bs-target="#kepGyujtemeny">
+                                Képgyűjtemény
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#feltolt">
+                                Kép feltöltés
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3">
+                        <div class="tab-pane fade show active" id="kepGyujtemeny">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary kepResetModal"><i
+                                        class="bi bi-arrow-clockwise"></i>
+                                    Újratöltés</button>
+                            </div>
+                            <p></p>
+                            <div class="row modalKepek"></div>
+                        </div>
+                        <div class="tab-pane fade" id="feltolt">
+                            <label></label>
+                            <input type="file" id="fajl" class="fajl" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6 col-md-6">
+                            <label class="p-2">Title</label>
+                            <input type="text" class="titleInput form-control w-100">
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6">
+                            <label class="py-2">Kategória</label>
+                            <select name="kategoria" id="kategoria" class="form-select w-100 selectInput">
+                                <option value="">-- Válassz kategóriát --</option>
+                                <option value="allatok">Állatok</option>
+                                <option value="etelek">Ételek</option>
+                                <option value="tajak">Tájak</option>
+                                <option value="grayscale">Grayscale</option>
+                                <option value="egyeb">Egyéb</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bezárás</button>
-                    <button type="button" class="btn btn-primary">Feltöltés</button>
+
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Bezárás</button>
+                    <button type="button" class="btn btn-primary modalMentesGomb" data-bs-dismiss="modal">Feltöltés</button>
                 </div>
             </div>
         </div>
