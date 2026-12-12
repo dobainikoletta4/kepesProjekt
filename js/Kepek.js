@@ -14,6 +14,9 @@ class Kepek {
     }
 
     setId(id){
+        if (this.#id < 0) {
+            this.#id = 1;
+        }
         this.#id = id;
     }
 
@@ -26,10 +29,16 @@ class Kepek {
     }
 
     setHeight(height){
+        if (this.#height < 0) {
+            this.#height = 400;
+        }
         this.#height = height;
     }
 
     setWidth(width){
+        if (this.#width < 0) {
+            this.#width = 500;
+        }
         this.#width = width;
     }
 

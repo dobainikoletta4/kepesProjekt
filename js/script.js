@@ -15,6 +15,9 @@ var kivalasztottUrl;
 var kivalasztottAuthor;
 var kepek1 = new Kepek()
 
+var keresosav = document.querySelector(".keresosav");
+var keresesGomb = document.querySelector(".kereses");
+
 var fooldal = document.querySelector(".fooldal")
 var kepSav = document.querySelector(".kepek")
 var kedvencekSav = document.querySelector(".kedvencek")
@@ -272,25 +275,6 @@ async function getEgyebKep() {
     }
 }
 
-async function getKedvencek() {
-    try {
-        var response = await fetch("https://reeldev.hu/api/6b13ee98e14c6566081507/kedvencKepek");
-        var data = await response.json();
-        document.querySelector(".kedvencek").innerHTML = "";
-
-        for (let i = 0; i < data.length; i++) {
-            const kep = data[i];
-            document.querySelector(".kedvencek").innerHTML += `<div class="col-12 col-sm-6 col-lg-3 mb-3 kep">
-                <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
-            </div>`;
-        }
-    } catch (error) {
-        alert(error);
-    }
-}
-
-
-
 // ---------------------------------------------------- BETÖLTÉS & GOMBOK, MENTÉS  ---------------------------------------------------- //
 
 async function betolt() {
@@ -375,10 +359,10 @@ async function kedvencekMentes(kep, cim) {
             })
         });
         var data = await response.json();
-    }catch(error){
+    } catch (error) {
         alert(error);
     }
-};    
+};
 
 async function getKedvencek() {
     try {
@@ -392,7 +376,7 @@ async function getKedvencek() {
                 <img src="${kep.kep}" class="img-fluid rounded-3" title="${kep.title}" alt="${kep.title}">
             </div>`;
         }
-    }catch(error){
+    } catch (error) {
         alert(error);
     }
 }
@@ -454,6 +438,62 @@ if (kepResetModal) {
         document.querySelector(".modalKepek").innerHTML = ""
         modalKepBetolt()
     })
+}
+
+async function kereses() {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto");
+        var data = await response.json();
+
+        var keresettSzo = (keresosav.value || "").toLowerCase().trim();
+        var kepek = document.querySelector(".kepek");
+
+        kepek.innerHTML = "";
+        var talalat = 0;
+
+
+        for (let i = 0; i < data.length; i++) {
+            var kep = data[i];
+
+            var kategoria = String(kep.kategoria || "").toLowerCase();
+            var cim = String(kep.title || "").toLowerCase();
+
+            if (kategoria.includes(keresettSzo) || cim.includes(keresettSzo)) {
+
+                if (!kep.kep) {
+                    continue;
+                }
+
+                talalat++;
+
+                kepek.innerHTML += `
+                    <div class="kep col-12 col-sm-6 col-md-4 col-lg-3 px-2 mb-3">
+                        <div>
+                            <img src="${kep.kep}" alt="${kep.title || "Kép"}" title="${kep.title || "Kép"}" class="img-fluid rounded-3">
+                            <p class="fw-bold text-black mt-2 text-center">
+                                ${kep.title || "Névtelen kép"}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        if (talalat === 0) {
+            kepek.innerHTML = `
+                <p class="text-black text-center">
+                    Nincs találat!
+                </p>
+            `;
+        }
+
+    } catch (error) {
+        alert(error);
+    }
+}
+
+if (keresesGomb) {
+    keresesGomb.addEventListener("click", kereses);
 }
 
 betolt();
