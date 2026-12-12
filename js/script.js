@@ -387,8 +387,12 @@ if (modalMentesGomb) {
 
         reader.readAsDataURL(fajl)
 
-        kategorizalo.value = ""
-        titleInput.value = ""
+        if (kategorizalo) {
+            kategorizalo.value = "";
+        }
+        else if (selectInput) {
+            selectInput.value = "";
+        }
     })
 }
 
