@@ -559,7 +559,9 @@ async function kereses() {
 }
 
 if (keresesGomb) {
-    keresesGomb.addEventListener("click", kereses);
+    keresesGomb.addEventListener("click", () => {
+        kereses();
+    });
 }
 
 betolt();
