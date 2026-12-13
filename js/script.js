@@ -154,7 +154,7 @@ if (modalKepek) {
 
 async function getAllatokKep() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2")
         var data = await response.json()
         document.querySelector(".allatokKepek").innerHTML = ""
 
@@ -187,7 +187,7 @@ async function getAllatokKep() {
 
 async function getEtelKep() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2")
         var data = await response.json()
         document.querySelector(".etelekKepek").innerHTML = ""
 
@@ -219,7 +219,7 @@ async function getEtelKep() {
 
 async function getTajKep() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2")
         var data = await response.json()
         document.querySelector(".tajakKepek").innerHTML = ""
 
@@ -251,7 +251,7 @@ async function getTajKep() {
 
 async function getGrayScaleKep() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2")
         var data = await response.json()
         document.querySelector(".grayscaleKepek").innerHTML = ""
 
@@ -283,7 +283,7 @@ async function getGrayScaleKep() {
 
 async function getEgyebKep() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto")
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2")
         var data = await response.json()
         document.querySelector(".egyebKepek").innerHTML = ""
 
@@ -361,7 +361,7 @@ async function save(url, title, kategoriaValue) {
             return
         }
         var nagyobbKepUrl = url.replace("200/150", "500/400")
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto", {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2", {
             method: "POST",
             headers: {
                 "Content-type": "application/json"
@@ -445,6 +445,7 @@ if (modalMentesGomb) {
 
         reader.onload = function () {
             save(reader.result, titleInput.value, selectInput.value)
+            selectInput.value = ""
         }
 
         reader.onerror = function () {
@@ -455,9 +456,6 @@ if (modalMentesGomb) {
 
         if (kategorizalo) {
             kategorizalo.value = "";
-        }
-        else if (selectInput) {
-            selectInput.value = "";
         }
     })
 }
@@ -492,7 +490,7 @@ if (kepResetModal) {
 
 async function kereses() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto");
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2");
         var data = await response.json();
 
         var keresettSzo = (keresosav.value || "").toLowerCase().trim();
