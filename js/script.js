@@ -386,7 +386,7 @@ async function save(url, title, kategoriaValue) {
 
 async function kedvencekMentes(kep, cim) {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek", {
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek2", {
             method: "POST",
             headers: {
                 "Content-type": "application/json"
@@ -397,6 +397,7 @@ async function kedvencekMentes(kep, cim) {
             })
         });
         var data = await response.json();
+        await getKedvencek();
     } catch (error) {
         alert(error);
     }
@@ -404,7 +405,7 @@ async function kedvencekMentes(kep, cim) {
 
 async function getKedvencek() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek");
+        var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kedvencKepek2");
         var data = await response.json();
         document.querySelector(".kedvencek").innerHTML = "";
 
@@ -434,6 +435,12 @@ async function getKedvencek() {
 
 if (modalMentesGomb) {
     modalMentesGomb.addEventListener("click", function () {
+
+        if (titleInput.value.trim() === "") {
+            alert("Kérlek, adj meg egy címet!");
+            return;
+        }
+
         var fajl = fajlInput.files[0]
 
         if (!fajl) {
@@ -493,7 +500,12 @@ async function kereses() {
         var response = await fetch("https://reeldev.hu/api/6b12cc3f697fd834410652/kepgyujto2");
         var data = await response.json();
 
-        var keresettSzo = (keresosav.value || "").toLowerCase().trim();
+        var keresettSzo = (keresosav.value).toLowerCase().trim();
+
+        if (keresettSzo === "") {
+            alert("Írj be egy keresési kifejezést!");
+            return;
+        }
         var kepek =
             document.querySelector(".kepek") ||
             document.querySelector(".allatokKepek") ||

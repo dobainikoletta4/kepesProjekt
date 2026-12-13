@@ -46,9 +46,11 @@ body {
     color: #73d1fd;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .navbar .container-fluid {
         justify-content: center;
+        flex-direction: row;
+        gap: 10px;
     }
 
     .navbar-brand {
@@ -58,6 +60,63 @@ body {
 
     .navbar a {
         font-size: 14px;
+    }
+
+    .navbar .d-flex {
+        width: auto;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .keresosav {
+        width: 150px;
+        min-width: 100px;
+    }
+
+    .kereses {
+        margin-left: 5px;
+        white-space: nowrap;
+    }
+
+    .navbar .btn.rounded-circle {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 8px 5px;
+    }
+
+    .navbar .container-fluid {
+        gap: 5px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+        padding: 5px 6px;
+    }
+
+    .navbar .d-flex {
+        gap: 4px;
+    }
+
+    .keresosav {
+        width: 105px;
+        font-size: 13px;
+    }
+
+    .kereses {
+        font-size: 12px;
+        padding: 6px 8px;
+        margin-left: 0;
+    }
+
+    .navbar .btn.rounded-circle {
+        width: 34px;
+        height: 34px;
+        padding: 0;
     }
 }
 
